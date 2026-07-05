@@ -1,0 +1,10 @@
+/* main/static/main/css/style.css */
+
+.custom-download-btn:hover {
+    background-color: #1a6d35 !important;
+}
+
+.custom-download-btn:active {
+    transform: scale(0.97);
+    background-color: #145a2c !important;
+}

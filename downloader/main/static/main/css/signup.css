@@ -1,0 +1,196 @@
+/* main/static/main/css/register.css */
+
+/* Наследуем базовые стили body */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+    background: linear-gradient(145deg, #d4f1f9 0%, #9ad0de 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Центрирование формы */
+.row.justify-content-center {
+    min-height: 100vh;
+    align-items: center;
+    padding: 40px 0;
+}
+
+/* Стили для карточки регистрации */
+.col-md-6 {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    margin: 20px;
+}
+
+/* Заголовок */
+h2 {
+    color: #0f555f;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+/* Стили для всех полей формы */
+form {
+    margin-top: 20px;
+}
+
+/* Стили для контейнеров полей формы Django */
+form div {
+    margin-bottom: 20px;
+}
+
+/* Стили для меток полей */
+form label {
+    font-weight: 600;
+    color: #0f555f;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+/* Стили для полей ввода */
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+/* Фокус на полях ввода */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #0f555f;
+    box-shadow: 0 0 0 0.2rem rgba(15, 85, 95, 0.25);
+    outline: none;
+}
+
+/* Стили для текста помощи (help text) */
+form .helptext {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+/* Стили для ошибок валидации */
+form .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+}
+
+form .errorlist li {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* Стили для полей с ошибками */
+form input.error,
+form select.error,
+form textarea.error {
+    border-color: #dc3545;
+}
+
+/* Кнопка регистрации */
+.btn-primary {
+    background: linear-gradient(135deg, #1f8a9c, #0e6a7a);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    width: 60%;
+    display: block;
+    margin: 30px auto 20px;
+    transition: all 0.3s ease;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #27a0b5, #0f5f6b);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 85, 95, 0.3);
+}
+
+/* Ссылка на вход */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.login-link a {
+    color: #0f555f;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #0a3d44;
+    text-decoration: underline;
+}
+
+/* Стили для checkboxes (если есть) */
+form input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .col-md-6 {
+        padding: 30px 20px;
+        margin: 15px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn-primary {
+        width: 80%;
+        padding: 10px 20px;
+    }
+
+    form input,
+    form select,
+    form textarea {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Анимация появления карточки */
+.col-md-6 {
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+    background: linear-gradient(145deg, #d4f1f9 0%, #9ad0de 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* контент */
+.content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 0 100px;
+}
+
+
+/* карточка-обёртка для инструмента */
+.tool-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 35px -12px rgba(0, 50, 60, 0.25);
+    padding: 35px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.tool-card:hover {
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 25px 40px -16px rgba(0, 70, 80, 0.3);
+}
+
+/* заголовок страницы */
+.page-title {
+    color: #0b4f5c;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+}
+
+/* поле ввода ссылки */
+.video-input {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #b5d6df;
+    border-radius: 60px;
+    padding: 14px 24px;
+    width: 100%;
+    color: #1a5c6b;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.video-input:focus {
+    outline: none;
+    border-color: #27b2c9;
+    box-shadow: 0 0 12px rgba(39, 178, 201, 0.2);
+}
+
+.video-input::placeholder {
+    color: #8fbbca;
+}
+
+/* блок файл */
+.file-area {
+    background: rgba(215, 240, 245, 0.6);
+    border: 2px dashed #7fc1d0;
+    border-radius: 24px;
+    padding: 8px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.file-area:hover {
+    border-color: #27b2c9;
+    background: rgba(200, 235, 242, 0.8);
+}
+
+.file-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0px;
+}
+
+.file-text {
+    color: #2c6e7c;
+    font-size: 0.9rem;
+}
+
+/* выпадающая настройка (аккордеон) */
+.accordion-toggle {
+
+    border-radius: 60px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    width: fit-content;
+}
+
+.accordion-toggle:hover {
+    transform: scale(1.2);
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    gap: 5px;           /* небольшое расстояние (можно 5px, 8px, 12px и т.д.) */
+}
+
+.settings .section-title {
+    margin-bottom: 0;
+    margin-right: 0;
+}
+
+.settings .accordion-toggle {
+    margin: 0;
+    font-size: 1rem;
+}
+.accordion-icon {
+    transition: transform 0.3s ease;
+    color: #1f8a9c;
+}
+
+.accordion-icon.open {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: #eef7fa;
+    border-radius: 20px;
+    margin-top: 8px;
+}
+
+.accordion-content.show {
+    max-height: 350px;
+}
+
+.settings-panel {
+    padding: 20px;
+}
+
+.setting-row {
+    margin-bottom: 20px;
+}
+
+.setting-label {
+    color:  #000000;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.setting-value {
+    color: #1f8a9c;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-left: 10px;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 5px;
+    -webkit-appearance: none;
+    background: #c2dfe8;
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type="range"]:focus {
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1f8a9c;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    background: #0e6a7a;
+    transform: scale(1.15);
+}
+
+.range-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.range-row span {
+    min-width: 50px;
+    color: #0b5f6e;
+    font-weight: 500;
+}
+.row-fields {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.row-fields .video-input {
+    flex: 10;  /* ссылка занимает 2 части */
+}
+
+.row-fields .file-area {
+    flex: 1;  /* файл занимает 1 часть */
+    margin-bottom: 0;  /* убираем mb-4 */
+    padding: 12px 20px;  /* чуть уменьшаем отступы */
+}
+/* кнопка РАЗРЕЗАТЬ */
+
+.btn-defoult-settings{
+    background: linear-gradient(135deg, #1f8a9c, #0e6a7a);
+    border: none;
+    width: 30%;
+    display: block;
+    margin-left: 0px;
+    padding: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 8px 20px -8px rgba(0, 50, 60, 0.4);
+    text-align: center;
+}
+.btn-defoult-settings:hover {
+    background: linear-gradient(135deg, #27a0b5, #0f5f6b);
+    transform: scale(1.02);
+    box-shadow: 0 12px 25px -10px #064e5e;
+}
+/* заголовки внутри карточки */
+.section-title {
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+hr {
+    border-color: #cde5ec;
+    margin: 25px 0;
+}
+
+.tracks-list {
+    max-height: 500px;
+    overflow-y: auto;
+    margin: 20px 0;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: #f5f5f5;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.track-item:hover {
+    background: #e8e8e8;
+    transform: translateX(5px);
+}
+
+.track-checkbox {
+    margin-right: 15px;
+}
+
+.track-checkbox input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.track-number {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-left: 5px;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-name {
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-family: monospace;
+}
+
+.track-details {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85em;
+    color: #666;
+}
+.btn-cut {
+    background: linear-gradient(135deg, #1f8a9c, #0e6a7a);
+    border: none;
+    width: 60%;
+    display: block;
+    margin: 0 auto;
+    padding: 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 60px;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 8px 20px -8px rgba(0, 50, 60, 0.4);
+}
+
+.btn-cut:hover {
+    background: linear-gradient(135deg, #27a0b5, #0f5f6b);
+    transform: scale(1.02);
+    box-shadow: 0 12px 25px -10px #064e5e;
+}
+
+.btn-s {
+    background: linear-gradient(135deg, #1f8a9c, #0e6a7a);
+    border: none;
+    width: 15%;
+    display: block;
+    margin: 0 auto;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 10px;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 8px 20px -8px rgba(0, 50, 60, 0.4);
+}
+
+.btn-s:hover {
+    background: linear-gradient(135deg, #27a0b5, #0f5f6b);
+    transform: scale(1.02);
+    box-shadow: 0 12px 25px -10px #064e5e;
+}
+.selection-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    background: #666;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #555;
+}
+
+
+
+
+
+
+
+
+

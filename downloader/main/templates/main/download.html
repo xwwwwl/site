@@ -1,0 +1,111 @@
+{% extends 'main/base.html' %}
+{% block loadcss %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'main/css/download.css' %}">
+{% endblock %}
+
+{% block title %}
+AudioRift — скачать музыку
+{% endblock %}
+
+{% block content %}
+<div class="content container">
+    <div class="tool-card">
+        <form method="post" action="" id="download-form">
+            {% csrf_token %}
+
+            <!-- поле для ссылки -->
+
+
+            <!-- КОНТЕЙНЕР ДЛЯ ОБЛОЖКИ -->
+            {% if id %}
+            <div class="thumbnail-container">
+                <img src="{{ id }}" >
+                <button type="submit" class="btn-cut">скачать</button>
+            </div>
+            {% else %}
+            <div class="row-fields">
+                <input type="text"
+                       name="video_url"
+                       id="video-url"
+                       class="video-input"
+                       placeholder="https://youtube.com/watch?v=..."
+                       value="{{ text|default:'' }}">
+            </div>
+            <div class = "search-btn">
+                <button type="submit" name="format" value="mp3" class="btn-choose">
+                    <img src="{% static 'main/img/mp3.png' %}" alt="">
+                </button>
+                <button type="submit" name="format" value="mp4" class="btn-choose">
+                    <img src="{% static 'main/img/mp4.png' %}" alt="">
+                </button>
+                </div>
+            {% endif %}
+
+            <div id="loading-spinner" style="display: none; text-align: center; margin-top: 10px;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Загрузка...</span>
+                </div>
+                <p>Идёт скачивание, пожалуйста, подождите...</p>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger mt-4">
+                <strong>Ошибка:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+
+
+
+
+
+
+
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'main/js/find_youtube_thumbnail.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const videoInput = document.getElementById('video-url');
+    const errorAlert = document.querySelector('.alert-danger');
+
+    if (videoInput && errorAlert) {
+        videoInput.addEventListener('input', function() {
+            errorAlert.style.display = 'none';
+        });
+
+
+    }
+</script>
+<script>
+// Функция для скрытия спиннера
+function hideSpinner() {
+    const spinner = document.getElementById('loading-spinner');
+    if (spinner) {
+        spinner.style.display = 'none';
+    }
+}
+
+// Скрываем спиннер сразу при загрузке
+hideSpinner();
+
+// Скрываем спиннер при каждой загрузке страницы (даже из кэша)
+window.addEventListener('pageshow', function(event) {
+    // event.persisted === true если страница загружена из кэша (кнопка "назад")
+    hideSpinner();
+});
+
+// Показываем спиннер при клике на кнопки
+document.querySelectorAll('.btn-choose').forEach(button => {
+    button.addEventListener('click', function() {
+        const spinner = document.getElementById('loading-spinner');
+        if (spinner) {
+            spinner.style.display = 'block';
+        }
+    });
+});
+</script>
+{% endblock %}
